@@ -1,0 +1,29 @@
+@model IReadOnlyList<Tutorial10.Models.AppUser>
+
+@{
+    ViewData["Title"] = "Admin";
+}
+
+<h1 class="mb-4">Admin panel</h1>
+
+<p class="text-muted">Only users with the Admin role can open this page.</p>
+
+<table class="table table-striped align-middle">
+    <thead>
+    <tr>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Created</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model)
+    {
+        <tr>
+            <td>@user.Email</td>
+            <td>@user.Role</td>
+            <td>@user.CreatedAt.LocalDateTime.ToString("g")</td>
+        </tr>
+    }
+    </tbody>
+</table>

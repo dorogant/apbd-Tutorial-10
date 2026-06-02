@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="py-5 text-center">
+    <h1 class="display-4 mb-3">User Panel</h1>
+    <p class="lead mb-4">Register, log in, manage private notes, and test role-based admin access.</p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary btn-lg">Open dashboard</a>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg me-2">Create account</a>
+        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-lg">Log in</a>
+    }
+</div>
